@@ -158,6 +158,11 @@
         .lb .p { left: 8px; top: 50%; transform: translateY(-50%); }
         .lb .n { right: 8px; top: 50%; transform: translateY(-50%); }
         .lb .c { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; color: #fff; font-size: 13px; font-weight: 700; }
+        /* перекреслена стара ціна всюди, де видно суму */
+        .sticky-info s { font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; color: #b9ad98; margin-left: 8px; }
+        .sp-b { text-align: right; line-height: 1.15; }
+        .sp-b s { display: block; font-size: 12px; font-weight: 500; color: #9a8f83; }
+        .sum-save { text-align: center; font-size: 13px; font-weight: 700; color: #1f9d63; background: #e9f7ef; border-radius: 8px; padding: 7px 10px; margin: 8px 0 4px; }
     </style>
     <script src="pixel.js"></script>
 </head>
@@ -246,8 +251,9 @@
     <!-- ===== ФОРМА ===== -->
     <div class="order" id="order">
         <h2>Оформлення замовлення</h2>
-        <div class="sum-row"><img src="m3.jpg" alt=""><div class="t">Мармітниця порцелянова 1 л, чорна<small>Зі скляною кришкою та підставкою</small></div><b id="sumPrice"></b></div>
+        <div class="sum-row"><img src="m3.jpg" alt=""><div class="t">Мармітниця порцелянова 1 л, чорна<small>Зі скляною кришкою та підставкою</small></div><b class="sp-b"><span id="sumPrice"></span><s id="sumOld"></s></b></div>
         <div class="sum-total"><span>Разом:</span><span id="sumTotal"></span></div>
+        <div class="sum-save" id="sumSave"></div>
         <div class="ship">Доставка за тарифами перевізника · оплата при отриманні</div>
         <form id="orderFormEl" onsubmit="submitOrder(event)" novalidate>
             <div class="field"><input type="text" id="orderName" placeholder="ПІБ (прізвище, ім'я, по батькові)" autocomplete="name" maxlength="80" required>
@@ -268,7 +274,7 @@
 </div>
 
 <!-- плаваюча панель -->
-<div class="sticky" id="sticky"><div class="sticky-in"><div class="sticky-info">Мармітниця 1 л<b id="stPrice"></b></div><button type="button" class="btn btn-main" id="stickyBtn">Оформити</button></div></div>
+<div class="sticky" id="sticky"><div class="sticky-in"><div class="sticky-info">Мармітниця 1 л<b><span id="stPrice"></span><s id="stOld"></s></b></div><button type="button" class="btn btn-main" id="stickyBtn">Оформити</button></div></div>
 
 <!-- замовлення прийнято -->
 <div class="overlay" id="okModal">
@@ -305,6 +311,9 @@
     $('sumPrice').textContent = money(PRODUCT.price);
     $('sumTotal').textContent = money(PRODUCT.price);
     $('stPrice').textContent = money(PRODUCT.price);
+    $('stOld').textContent = money(PRODUCT.base);
+    $('sumOld').textContent = money(PRODUCT.base);
+    $('sumSave').textContent = 'Ви економите ' + money(PRODUCT.base - PRODUCT.price) + ' (−' + Math.round((1 - PRODUCT.price / PRODUCT.base) * 100) + '%)';
 
     /* ---------- галерея ---------- */
     (function () {
